@@ -708,3 +708,98 @@ html, body {
 .btn-gallery-more .ti {
   font-size: 16px;
 }
+
+/* ============================================================
+   GALLERY PAGE — paste at the END of style.css
+============================================================ */
+.gallery-page { background: var(--cream); }
+
+.gallery-page .navbar {
+  top: 12px;
+  max-width: 720px;
+  margin: 16px auto 0;
+  padding: 0 14px 0 24px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+}
+.gallery-page .nav-logo { text-decoration: none; }
+
+.gp-header { text-align: center; padding: 56px 24px 24px; }
+.gp-header h1 { font-size: 44px; font-weight: 600; line-height: 1.25; color: var(--green-deep); }
+.gp-header p { margin-top: 10px; font-size: 15px; color: var(--text-muted); }
+.gp-filters { justify-content: center; }
+
+.carousel {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 20px 0;
+  scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar { display: none; }
+
+.c-item {
+  position: relative;
+  flex: 0 0 270px;
+  height: 400px;
+  padding: 0;
+  border: none;
+  background: var(--green-light);
+  cursor: pointer;
+  overflow: hidden;
+}
+.c-item:first-child { margin-left: auto; }
+.c-item:last-child  { margin-right: auto; }
+.c-item img, .c-item video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.c-item:hover img, .c-item:hover video { transform: scale(1.05); }
+.c-item:focus-visible img, .c-item:focus-visible video { opacity: 0.65; }
+.c-play {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green-deep);
+  color: #fff;
+  font-size: 22px;
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0 48px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.c-arrow {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--green-accent);
+  background: transparent;
+  color: var(--green-mid);
+  font-size: 20px;
+  cursor: pointer;
+}
+.c-arrow:hover { background: var(--green-pale); }
+
+.lightbox-content video { max-width: 80vw; max-height: 70vh; border-radius: var(--radius-md); }
+
+@media (max-width: 768px) {
+  .gallery-page .navbar { margin: 12px 12px 0; }
+  .gp-header { padding: 36px 24px 20px; }
+  .gp-header h1 { font-size: 30px; }
+  .carousel { gap: 14px; scroll-snap-type: x mandatory; }
+  .c-item { flex-basis: 78vw; height: 104vw; max-height: 460px; scroll-snap-align: center; }
+}

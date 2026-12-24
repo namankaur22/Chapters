@@ -173,12 +173,12 @@ if (document.getElementById('yearTitle')) selectYear(0);
 const galleryData = [
   { title: 'Hostel Family',   year: 'Year 1', src: 'photos/y11.jpg'  },
   { title: 'DASA',            year: 'Year 1', src: 'photos/y12.jpg'  },
-  { title: 'My Birthday',     year: 'Year 2', src: 'photos/y21.jpg' },
-  { title: 'My Best Friend',  year: 'Year 2', src: 'photos/y22.jpg'  },
+  { title: 'Best of Sphinx',     year: 'Year 2', src: 'photos/y26.jpg' },
+  { title: 'My Best Friend',  year: 'Year 2', src: 'photos/y23.jpg'  },
   { title: 'Team Meetings',   year: 'Year 3', src: 'photos/y31.jpg' },
   { title: 'Reunited',        year: 'Year 3', src: 'photos/y32.jpg'  },
-  { title: 'Final Year',      year: 'Year 4', src: 'photos/y41.jpg'  },
-  { title: 'Demo Day',        year: 'Year 4', src: 'photos/y42.jpg'  },
+  { title: 'Family away from home',      year: 'Year 4', src: 'photos/y41.jpeg'  },
+  { title: 'Did not realise but our last Onam together!',        year: 'Year 4', src: 'photos/y45.jpeg'  },
 ];
 
 let currentLightboxIndex = 0;
@@ -300,3 +300,145 @@ document.addEventListener('mousemove', function (e) {
   // remove from DOM after animation completes
   setTimeout(function () { leaf.remove(); }, 620);
 });
+
+/* ============================================================
+   GALLERY PAGE — paste at the END of script.js
+============================================================ */
+
+/* Video support for the existing lightbox (photos work as before) */
+renderLightbox = function (index) {
+  const d = galleryData[index];
+  const media = d.type === 'video'
+    ? `<video src="${d.src}" controls autoplay playsinline onclick="event.stopPropagation()"></video>`
+    : `<img src="${d.src}" alt="${d.title}" />`;
+  document.getElementById('lightboxContent').innerHTML =
+    `${media}<p class="lightbox-caption">${d.title} · ${d.year}</p>`;
+};
+
+const baseCloseLightbox = closeLightbox;
+closeLightbox = function () {
+  const video = document.querySelector('#lightboxContent video');
+  if (video) video.pause();
+  baseCloseLightbox();
+};
+
+/* Stops arrow keys from loading (and playing) media while closed */
+const baseLightboxNav = lightboxNav;
+lightboxNav = function (e, direction) {
+  const box = document.getElementById('lightbox');
+  if (box && box.classList.contains('open')) baseLightboxNav(e, direction);
+};
+
+/* Curved carousel (runs only on gallery.html) */
+const carousel = document.getElementById('carousel');
+
+if (carousel) {
+  const files = [
+    ['y11.jpg', 'Hostel Family', 1],
+    ['y12.jpg', 'DASA', 1],
+    ['y13.jpeg', 'Cutest Lunch Date Ever', 1],
+    ['y14.jpeg', 'Our First Dinner Out', 1],
+    ['y15.jpeg', 'The First Event I Anchored', 1],
+    ['y16.mp4', 'Trying out pottery', 1],
+    ['y17.mp4', 'Anchored Once Again!', 1],
+    ['y21.jpg', 'My Birthday', 2],
+    ['y22.jpeg', 'Onam!', 2],
+    ['y23.jpeg', 'Blitzschalg 2025', 2],
+    ['y24.jpeg', 'Swetha and Sam Boss: Family I Never Needed', 2],
+    ['y25.jpeg', 'Red Bull Team Meeting', 2],
+    ['y26.jpeg', 'The Sphinx Fam', 2],
+    ['y27.mp4', 'My Fav Red Bull Event', 2],
+    ['y28.mp4', 'Sphinx Team at Work', 2],
+    ['y31.jpg', 'Team Meetings', 3],
+    ['y32.jpg', 'Reunited', 3],
+    ['y33.jpeg', 'Two people who never failed to make me laugh', 3],
+    ['y34.jpeg', 'This is what going to class looked like', 3],
+    ['y35.jpeg', 'And thats my birthday again', 3],
+    ['y36.jpeg', 'Happy Holi!', 3],
+    ['y37.jpeg', 'The trek where my friends realised im unathletic', 3],
+    ['y38.jpeg', 'A phone cover my best friend painted for me', 3],
+    ['y39.mp4', 'The Best Dinner Ever.', 3],
+    ['y310.jpeg', 'Sphinx Again!', 3],
+    ['y311.jpeg', 'Traditionals?', 3],
+    ['y312.mp4', 'Sphinx never leaves.', 3],
+    ['y313.mp4', 'Attended my favourite artists concert!', 3],
+    ['y314.jpeg', 'Another one from holi!', 3],
+    ['y315.mp4', 'Sphinx at work again!', 3],
+    ['y316.jpeg', 'Sphinx', 3],
+    ['y317.jpeg', 'The one where we all dressed up', 3],
+    ['y318.jpeg', 'We finally played garba together!', 3],
+    ['y319.jpeg', 'My Girls!', 3],
+    ['y320.jpeg', 'Onam Again!', 3],
+    ['y41.jpeg', 'Girl Dinner', 4],
+    ['y42.jpeg', 'Girl Dinner Again!', 4],
+    ['y43.mp4', 'My Marathi side I never knew about', 4],
+    ['y43.jpeg', 'Me and My 2 biggest cheerleaders', 4],
+    ['y45.jpeg', 'And Onam Again!', 4],
+  ];
+
+  const allMedia = files.map(([file, title, year]) => ({
+    src: 'photos/' + file,
+    title: title,
+    yearNum: String(year),
+    year: 'Year ' + year,
+    type: /\.(mp4|webm)$/i.test(file) ? 'video' : 'image'
+  }));
+
+  const count = document.getElementById('cCount');
+
+  function updateCarousel() {
+    const items = [...carousel.children];
+    const half = carousel.clientWidth / 2;
+    const flat = window.innerWidth <= 768;
+    const depth = 44; // bigger number = deeper curve
+    const inset = x => Math.round(depth * (1 - Math.min(1, Math.abs(x - half) / half) ** 2));
+    const visible = [];
+
+    items.forEach(function (item, i) {
+      const left = item.offsetLeft - carousel.scrollLeft;
+      const width = item.offsetWidth;
+      const mid = left + width / 2;
+      if (mid > 0 && mid < half * 2) visible.push(i + 1);
+      const a = inset(left), m = inset(mid), b = inset(left + width);
+      item.style.clipPath = flat ? 'none' :
+        `polygon(0 ${a}px, 50% ${m}px, 100% ${b}px, 100% calc(100% - ${b}px), 50% calc(100% - ${m}px), 0 calc(100% - ${a}px))`;
+    });
+
+    count.textContent = visible.length
+      ? `${visible[0]}–${visible[visible.length - 1]} of ${items.length}`
+      : 'Nothing here yet';
+  }
+
+  function showYear(filter) {
+    const list = allMedia.filter(d => filter === 'all' || d.yearNum === filter);
+    /* the lightbox steps through whatever is currently shown */
+    galleryData.length = 0;
+    galleryData.push(...list);
+
+    carousel.innerHTML = list.map((d, i) => `
+      <button class="c-item" onclick="openLightbox(${i})" aria-label="${d.title}, ${d.year}">
+        ${d.type === 'video'
+          ? `<video src="${d.src}#t=0.1" preload="metadata" muted playsinline></video><span class="c-play"><i class="ti ti-player-play"></i></span>`
+          : `<img src="${d.src}" alt="" loading="lazy" />`}
+      </button>`).join('');
+
+    carousel.scrollLeft = 0;
+    updateCarousel();
+  }
+
+  document.querySelectorAll('.gp-filters .g-filter').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.gp-filters .g-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      showYear(btn.dataset.filter);
+    });
+  });
+
+  const step = dir => carousel.scrollBy({ left: dir * carousel.clientWidth * 0.7, behavior: 'smooth' });
+  document.getElementById('cPrev').addEventListener('click', () => step(-1));
+  document.getElementById('cNext').addEventListener('click', () => step(1));
+  carousel.addEventListener('scroll', updateCarousel);
+  window.addEventListener('resize', updateCarousel);
+
+  showYear('all');
+}

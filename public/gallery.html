@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Chapters</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="gallery-page">
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Chapters ✦</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">home</a>
+      <a href="index.html#timeline" class="nav-link">timeline</a>
+      <a href="gallery.html" class="nav-link active">gallery</a>
+      <a href="index.html#blog" class="nav-link">blog</a>
+      <a href="index.html#connect" class="nav-link">connect</a>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="open menu"><i class="ti ti-menu-2"></i></button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mobile-link">home</a>
+    <a href="index.html#timeline" class="mobile-link">timeline</a>
+    <a href="gallery.html" class="mobile-link">gallery</a>
+    <a href="index.html#blog" class="mobile-link">blog</a>
+    <a href="index.html#connect" class="mobile-link">connect</a>
+  </div>
+
+  <main>
+    <header class="gp-header">
+      <h1>Every chapter, frame by frame</h1>
+      <p>Photos and videos from four years of college</p>
+    </header>
+
+    <div class="gallery-filters gp-filters">
+      <button class="g-filter active" data-filter="all">all</button>
+      <button class="g-filter" data-filter="1">year 1</button>
+      <button class="g-filter" data-filter="2">year 2</button>
+      <button class="g-filter" data-filter="3">year 3</button>
+      <button class="g-filter" data-filter="4">year 4</button>
+    </div>
+
+    <div class="carousel" id="carousel"></div>
+
+    <div class="carousel-controls">
+      <button class="c-arrow" id="cPrev" aria-label="previous"><i class="ti ti-chevron-left"></i></button>
+      <span id="cCount" aria-live="polite"></span>
+      <button class="c-arrow" id="cNext" aria-label="next"><i class="ti ti-chevron-right"></i></button>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="close"><i class="ti ti-x"></i></button>
+    <button class="lightbox-prev" aria-label="previous" onclick="lightboxNav(event, -1)"><i class="ti ti-chevron-left"></i></button>
+    <div class="lightbox-content" id="lightboxContent"></div>
+    <button class="lightbox-next" aria-label="next" onclick="lightboxNav(event, 1)"><i class="ti ti-chevron-right"></i></button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
